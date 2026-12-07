@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>MathModel KZ v4.4 — Мәтіндік есептерді интерактивті модельдеу жүйесі</title>
+  <meta name="description" content="MathModel KZ v4.4 — Interactive modeling system for motion, mixtures, fruit drying, pipes, financial math, Drag & Drop equation building, and voice parser." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg no-print" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="brandHomeLink">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+            <path d="M8 24L14.5 12.5L20.5 20.5L27.5 10.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14.5" cy="12.5" r="2.2" fill="#fff"/>
+            <circle cx="20.5" cy="20.5" r="2.2" fill="#fff"/>
+            <circle cx="27.5" cy="10.5" r="2.2" fill="#fff"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#38BDF8"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MathModel <span>KZ</span> <em class="ver-tag">v4.4</em></span>
+          <span class="brand-sub" data-i18n="brandSub">Ш. Уәлиханов атындағы КУ • МК-231</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Navigation">
+        <button class="nav-btn active" data-tab="motion" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M10 17.5h4"/></svg>
+          <span data-i18n="navMotion">Қозғалыс</span>
+        </button>
+        <button class="nav-btn" data-tab="mixtures" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+          <span data-i18n="navMixtures">Қоспалар</span>
+        </button>
+        <button class="nav-btn" data-tab="pipes" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0L12 2.7z"/></svg>
+          <span data-i18n="navPipes">Құбырлар</span>
+        </button>
+        <button class="nav-btn" data-tab="finance" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+          <span data-i18n="navFinance">Қаржы</span>
+        </button>
+        <button class="nav-btn" data-tab="trainer" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="navTrainer">Тренажер</span>
+        </button>
+        <button class="nav-btn" data-tab="exam" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="navExam">Бақылау</span>
+        </button>
+        <button class="nav-btn" data-tab="about" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span data-i18n="navAbout">Жоба</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="kk">ҚАЗ</button>
+          <button class="lang-btn" data-lang="ru">РУС</button>
+          <button class="lang-btn" data-lang="en">ENG</button>
+        </div>
+        <button class="action-pill-btn" id="openParserBtn" data-i18n-title="tipParser" title="Парсер">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+          <span data-i18n="btnParser">Парсер</span>
+        </button>
+        <button class="icon-btn hidden" id="pwaInstallBtn" data-i18n-title="tipPwa" title="PWA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="icon-btn" id="markerToggleBtn" data-i18n-title="tipMarker" title="Маркер (M)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </button>
+        <button class="icon-btn" id="formulasBtn" data-i18n-title="tipFormulas" title="Формулалар">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="shareBtn" data-i18n-title="tipShare" title="QR">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+        </button>
+        <button class="icon-btn active-soft" id="soundToggleBtn" data-i18n-title="tipSound" title="Дыбыс">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" data-i18n-title="tipTheme" title="Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="fullscreenBtn" data-i18n-title="tipFull" title="Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. MOTION SIMULATOR ==================== -->
+    <section id="tab-motion" class="tab-panel active no-print">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-cyan" data-i18n="mod1Badge">Модуль 01 • Кинематикалық модельдеу</span>
+          <h1 data-i18n="mod1Title">Қозғалысқа берілген есептер симуляторы</h1>
+          <p data-i18n="mod1Desc">Қарама-қарсы, қуып жету (кешігіп шығу Δt және жолда аялдау), өзен ағысы, шеңбер, пойыз-көпір және орташа жылдамдықты зерттеңіз.</p>
+        </div>
+        <div class="preset-group">
+          <span class="preset-label" data-i18n="quickPresets">Жылдам мысалдар:</span>
+          <button class="chip-btn" data-motion-preset="classic" data-i18n="prClassic">Қарама-қарсы</button>
+          <button class="chip-btn" data-motion-preset="delayStop" data-i18n="prDelayStop">Δt + Аялдау</button>
+          <button class="chip-btn" data-motion-preset="river" data-i18n="prRiver">Өзен ағысы</button>
+          <button class="chip-btn" data-motion-preset="train" data-i18n="prTrain">Пойыз &amp; Көпір</button>
+          <button class="chip-btn" data-motion-preset="average" data-i18n="prAverage">Орташа v</button>
+        </div>
+      </div>
+
+      <div class="mode-switcher" id="motionModes">
+        <button class="mode-btn active" data-mode="opposite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>
+          <span data-i18n="mOpposite">Қарама-қарсы</span>
+        </button>
+        <button class="mode-btn" data-mode="catchup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <span data-i18n="mCatchup">Қуып жету</span>
+        </button>
+        <button class="mode-btn" data-mode="river">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+          <span data-i18n="mRiver">Өзен ағысы</span>
+        </button>
+        <button class="mode-btn" data-mode="circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v4l3 2"/></svg>
+          <span data-i18n="mCircle">Шеңбер</span>
+        </button>
+        <button class="mode-btn" data-mode="train">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16M8 19l-2 2M16 19l2 2M8 16v3M16 16v3"/></svg>
+          <span data-i18n="mTrain">Пойыз &amp; көпір</span>
+        </button>
+        <button class="mode-btn" data-mode="average">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/><line x1="6" y1="19" x2="18" y2="19"/></svg>
+          <span data-i18n="mAverage">Орташа жылдамдық</span>
+        </button>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card controls-card">
+          <div class="card-head">
+            <h2 data-i18n="paramsTitle">Есеп параметрлері</h2>
+            <span class="pill" id="motionStatusPill">Дайын</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="mDist" id="mDistLabel">S</label>
+              <span class="mono-val" id="mDistVal">360</span>
+            </div>
+            <input type="range" id="mDist" min="20" max="1000" step="10" value="360" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="mV1" id="mV1Label">v₁</label>
+              <span class="mono-val text-cyan" id="mV1Val">70</span>
+            </div>
+            <input type="range" id="mV1" min="5" max="200" step="1" value="70" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="mV2" id="mV2Label">v₂</label>
+              <span class="mono-val text-purple" id="mV2Val">50</span>
+            </div>
+            <input type="range" id="mV2" min="1" max="600" step="1" value="50" />
+          </div>
+
+          <div class="subpanel" id="mDelayStopPanel">
+            <h3 class="subpanel-title text-amber" data-i18n="delayStopTitle">Кешігіп шығу (Δt) және аялдау</h3>
+            <div class="control-group">
+              <div class="control-label">
+                <label for="mDelay2" data-i18n="delay2Label">2-көліктің кешігуі Δt</label>
+                <span class="mono-val text-amber" id="mDelay2Val">0</span>
+              </div>
+              <input type="range" id="mDelay2" min="0" max="3" step="0.5" value="0" />
+            </div>
+            <div class="control-group" style="margin-bottom:8px;">
+              <div class="control-label">
+                <label for="mStop1" data-i18n="stop1Label">1-көліктің аялдауы</label>
+                <span class="mono-val text-rose" id="mStop1Val">0</span>
+              </div>
+              <input type="range" id="mStop1" min="0" max="2" step="0.25" value="0" />
+            </div>
+          </div>
+
+          <div class="subpanel hidden" id="mAvgSplitPanel">
+            <h3 class="subpanel-title text-emerald" data-i18n="avgSplitTitle">1-ші бөліктің жол үлесі (S₁ / S)</h3>
+            <div class="control-group" style="margin-bottom:8px;">
+              <div class="control-label">
+                <label for="mAvgRatio" data-i18n="avgRatioLabel">1-бөлік үлесі (%)</label>
+                <span class="mono-val text-emerald" id="mAvgRatioVal">50%</span>
+              </div>
+              <input type="range" id="mAvgRatio" min="20" max="80" step="10" value="50" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label data-i18n="animSpeed">Анимация жылдамдығы</label>
+              <span class="mono-val" id="mSpeedVal">1.0×</span>
+            </div>
+            <div class="speed-pills" id="mSpeedGroup">
+              <button class="speed-btn" data-speed="0.5">0.5×</button>
+              <button class="speed-btn active" data-speed="1">1×</button>
+              <button class="speed-btn" data-speed="2">2×</button>
+              <button class="speed-btn" data-speed="4">4×</button>
+            </div>
+          </div>
+
+          <div class="playback-bar">
+            <button class="btn btn-primary" id="mPlayBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span data-i18n="btnStart">Іске қосу</span>
+            </button>
+            <button class="btn btn-secondary" id="mResetBtn" title="Reset">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+
+          <div class="timeline-box">
+            <div class="control-label">
+              <label for="mTimeSlider" data-i18n="timeAxis">Уақыт шкаласы (t)</label>
+              <span class="mono-val" id="mTimeReadout">0 / 3</span>
+            </div>
+            <input type="range" id="mTimeSlider" min="0" max="1000" value="0" />
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label" id="kpiLabel1">t*</span><strong class="kpi-value text-cyan" id="mKpiTime">3</strong></div>
+            <div class="kpi"><span class="kpi-label" id="kpiLabel2">x*</span><strong class="kpi-value text-emerald" id="mKpiMeet">210</strong></div>
+            <div class="kpi"><span class="kpi-label" id="kpiLabel3">ΔS</span><strong class="kpi-value" id="mKpiDelta">360</strong></div>
+            <div class="kpi"><span class="kpi-label" id="kpiLabel4">v</span><strong class="kpi-value text-purple" id="mKpiRel">120</strong></div>
+          </div>
+        </aside>
+
+        <div class="visual-column">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 id="mSceneTitle">...</h2>
+              <div class="head-right-group">
+                <div class="legend">
+                  <span class="legend-item"><i class="dot dot-cyan"></i> <span id="leg1">1</span></span>
+                  <span class="legend-item"><i class="dot dot-purple"></i> <span id="leg2">2</span></span>
+                  <span class="legend-item"><i class="dot dot-emerald"></i> <span id="leg3">3</span></span>
+                </div>
+                <button class="png-btn" data-export-png="motionSceneCanvas">PNG ↓</button>
+              </div>
+            </div>
+            <div class="canvas-wrap scene-wrap"><canvas id="motionSceneCanvas"></canvas></div>
+            <div class="alert-banner hidden" id="motionAlert"></div>
+          </div>
+
+          <div class="split-bottom">
+            <div class="card canvas-card">
+              <div class="card-head">
+                <h2 data-i18n="graphTitle">Координата графигі — x(t)</h2>
+                <button class="png-btn" data-export-png="motionGraphCanvas">PNG ↓</button>
+              </div>
+              <div class="canvas-wrap graph-wrap"><canvas id="motionGraphCanvas"></canvas></div>
+            </div>
+
+            <div class="card math-card">
+              <div class="card-head">
+                <h2 data-i18n="mathModelTitle">Математикалық модель</h2>
+                <span class="hint-tag" data-i18n="stepByStep">Қадамдап шешу</span>
+              </div>
+              <div class="math-steps" id="motionMathBox"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MIXTURES & DRYING LAB ==================== -->
+    <section id="tab-mixtures" class="tab-panel no-print">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-emerald" data-i18n="mod2Badge">Модуль 02 • Пайыздық концентрация</span>
+          <h1 data-i18n="mod2Title">Қоспалар, ерітінділер және кептіру зертханасы</h1>
+          <p data-i18n="mod2Desc">Ерітінділерді араластыру, Пирсон шаршысы, буландыру және ҰБТ-ның «Жемістерді кептіру» моделін зерттеңіз.</p>
+        </div>
+        <div class="mode-switcher compact" id="mixModeSwitcher">
+          <button class="mode-btn active" data-mixmode="blend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L5 18a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-8.5V3"/></svg>
+            <span data-i18n="mixBlend">Араластыру</span>
+          </button>
+          <button class="mode-btn" data-mixmode="pearson">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+            <span data-i18n="mixPearson">Пирсон шаршысы</span>
+          </button>
+          <button class="mode-btn" data-mixmode="evap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7l5.5 5.5a7.8 7.8 0 1 1-11 0L12 2.7z"/></svg>
+            <span data-i18n="mixEvap">Су қосу / Буландыру</span>
+          </button>
+          <button class="mode-btn" data-mixmode="drying">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+            <span data-i18n="mixDrying">Жемістерді кептіру</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode A: Blend -->
+      <div id="mixBlendView" class="workspace-grid">
+        <aside class="card controls-card">
+          <div class="card-head">
+            <h2 data-i18n="beakerParams">Ыдыс параметрлері</h2>
+            <span class="pill pill-emerald" data-i18n="twoComp">2 компонент</span>
+          </div>
+          <div class="subpanel">
+            <h3 class="subpanel-title text-cyan" data-i18n="beakerA">1-ыдыс (Ерітінді A)</h3>
+            <div class="control-group">
+              <div class="control-label"><label for="mixM1" data-i18n="lblMass1">Масса m₁</label><span class="mono-val" id="mixM1Val">200</span></div>
+              <input type="range" id="mixM1" min="20" max="1000" step="10" value="200" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><label for="mixP1" data-i18n="lblConc1">Концентрация p₁ (%)</label><span class="mono-val text-cyan" id="mixP1Val">15%</span></div>
+              <input type="range" id="mixP1" min="0" max="100" step="1" value="15" />
+            </div>
+          </div>
+          <div class="subpanel">
+            <h3 class="subpanel-title text-purple" data-i18n="beakerB">2-ыдыс (Ерітінді B)</h3>
+            <div class="control-group">
+              <div class="control-label"><label for="mixM2" data-i18n="lblMass2">Масса m₂</label><span class="mono-val" id="mixM2Val">300</span></div>
+              <input type="range" id="mixM2" min="20" max="1000" step="10" value="300" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><label for="mixP2" data-i18n="lblConc2">Концентрация p₂ (%)</label><span class="mono-val text-purple" id="mixP2Val">40%</span></div>
+              <input type="range" id="mixP2" min="0" max="100" step="1" value="40" />
+            </div>
+          </div>
+          <div class="playback-bar">
+            <button class="btn btn-primary" id="mixPourBtn" data-i18n="btnPour">Араластыру анимациясы</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label" data-i18n="totalMass">Жалпы масса</span><strong class="kpi-value" id="mixKpiTotal">500</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="pureSolute">Таза зат</span><strong class="kpi-value text-cyan" id="mixKpiSolute">150</strong></div>
+            <div class="kpi kpi-wide"><span class="kpi-label" data-i18n="finalConc">Қорытынды концентрация (ω)</span><strong class="kpi-value text-emerald" id="mixKpiPct">30%</strong></div>
+          </div>
+        </aside>
+        <div class="visual-column">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="labVisual">Зертханалық визуализация</h2>
+              <button class="png-btn" data-export-png="mixtureCanvas">PNG ↓</button>
+            </div>
+            <div class="canvas-wrap lab-wrap"><canvas id="mixtureCanvas"></canvas></div>
+          </div>
+          <div class="card math-card">
+            <div class="card-head"><h2 data-i18n="massFractionEq">Массалық үлес теңдеуі</h2></div>
+            <div class="math-steps" id="mixMathBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode B: Pearson Square -->
+      <div id="mixPearsonView" class="workspace-grid hidden">
+        <aside class="card controls-card">
+          <div class="card-head"><h2 data-i18n="mixPearson">Пирсон шаршысы</h2><span class="pill pill-purple" data-i18n="pearsonRuleTag">Крест ережесі</span></div>
+          <div class="control-group"><div class="control-label"><label for="prP1" data-i18n="lblConc1">p₁ (%)</label><span class="mono-val text-cyan" id="prP1Val">10%</span></div><input type="range" id="prP1" min="0" max="95" step="1" value="10" /></div>
+          <div class="control-group"><div class="control-label"><label for="prP2" data-i18n="lblConc2">p₂ (%)</label><span class="mono-val text-purple" id="prP2Val">60%</span></div><input type="range" id="prP2" min="5" max="100" step="1" value="60" /></div>
+          <div class="control-group"><div class="control-label"><label for="prTarget" data-i18n="lblTargetConc">Қажетті p (%)</label><span class="mono-val text-emerald" id="prTargetVal">25%</span></div><input type="range" id="prTarget" min="1" max="99" step="1" value="25" /></div>
+          <div class="control-group"><div class="control-label"><label for="prMass" data-i18n="lblTargetMass">Қоспа массасы M</label><span class="mono-val" id="prMassVal">500</span></div><input type="range" id="prMass" min="50" max="2000" step="50" value="500" /></div>
+          <div class="alert-banner hidden" id="pearsonAlert"></div>
+        </aside>
+        <div class="visual-column">
+          <div class="card pearson-card">
+            <div class="card-head"><h2 data-i18n="pearsonDiag">Крест диаграммасы</h2></div>
+            <div class="pearson-diagram">
+              <div class="p-node p-tl"><span data-i18n="nodeSol1">1-ерітінді</span><strong id="pdP1">10%</strong></div>
+              <div class="p-node p-tr"><span data-i18n="nodePart1">1-бөлік</span><strong id="pdR1" class="text-cyan">35</strong></div>
+              <div class="p-node p-center"><span data-i18n="nodeTarget">Нысана</span><strong id="pdTarget">25%</strong></div>
+              <div class="p-node p-bl"><span data-i18n="nodeSol2">2-ерітінді</span><strong id="pdP2">60%</strong></div>
+              <div class="p-node p-br"><span data-i18n="nodePart2">2-бөлік</span><strong id="pdR2" class="text-purple">15</strong></div>
+              <svg class="pearson-lines" viewBox="0 0 400 220" preserveAspectRatio="none"><line x1="85" y1="52" x2="315" y2="168" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 5"/><line x1="85" y1="168" x2="315" y2="52" stroke="#A855F7" stroke-width="3" stroke-dasharray="6 5"/></svg>
+            </div>
+            <div class="math-steps" id="pearsonMathBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode C: Evaporate / Dilute -->
+      <div id="mixEvapView" class="workspace-grid hidden">
+        <aside class="card controls-card">
+          <div class="card-head"><h2 data-i18n="evapParams">Процесс параметрлері</h2><span class="pill pill-amber" id="evapStatusPill">...</span></div>
+          <div class="speed-pills two-col" id="evapSubMode" style="margin-bottom:14px;">
+            <button class="speed-btn active" data-evapmode="evaporate" data-i18n="subEvap">Буландыру (−су)</button>
+            <button class="speed-btn" data-evapmode="dilute" data-i18n="subDilute">Су қосу (+0%)</button>
+          </div>
+          <div class="control-group"><div class="control-label"><label for="evapM0" data-i18n="lblInitMass">Бастапқы m₀</label><span class="mono-val" id="evapM0Val">500</span></div><input type="range" id="evapM0" min="50" max="1000" step="10" value="500" /></div>
+          <div class="control-group"><div class="control-label"><label for="evapP0" data-i18n="lblInitConc">Бастапқы p₀ (%)</label><span class="mono-val text-cyan" id="evapP0Val">20%</span></div><input type="range" id="evapP0" min="5" max="80" step="1" value="20" /></div>
+          <div class="control-group"><div class="control-label"><label for="evapDelta" id="evapDeltaLabel">Δm</label><span class="mono-val text-amber" id="evapDeltaVal">100</span></div><input type="range" id="evapDelta" min="10" max="700" step="10" value="100" /></div>
+          <div class="playback-bar">
+            <button class="btn btn-primary" id="evapPlayBtn" data-i18n="btnRunExp">Тәжірибені бастау</button>
+            <button class="btn btn-secondary" id="evapResetBtn">↺</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label" data-i18n="newMass">Жаңа масса</span><strong class="kpi-value" id="evapKpiNewMass">400</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="soluteConst">Таза зат (const)</span><strong class="kpi-value text-cyan" id="evapKpiSolute">100</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="newConc">Жаңа ω</span><strong class="kpi-value text-emerald" id="evapKpiNewPct">25%</strong></div>
+            <div class="kpi"><span class="kpi-label">Δω</span><strong class="kpi-value text-amber" id="evapKpiDiff">+5%</strong></div>
+          </div>
+        </aside>
+        <div class="visual-column">
+          <div class="card canvas-card">
+            <div class="card-head"><h2 id="evapSceneTitle">...</h2><button class="png-btn" data-export-png="evapCanvas">PNG ↓</button></div>
+            <div class="canvas-wrap lab-wrap"><canvas id="evapCanvas"></canvas></div>
+            <div class="alert-banner hidden" id="evapAlert"></div>
+          </div>
+          <div class="card math-card">
+            <div class="card-head"><h2 data-i18n="evapMathTitle">Инвариант теңдеуі</h2></div>
+            <div class="math-steps" id="evapMathBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode D: Fruit Drying -->
+      <div id="mixDryingView" class="workspace-grid hidden">
+        <aside class="card controls-card">
+          <div class="card-head">
+            <h2 data-i18n="dryTitle">Жемістерді кептіру моделі</h2>
+            <span class="pill pill-amber" id="dryStatusPill" data-i18n="dryConstTag">m_құрғақ = const</span>
+          </div>
+          <div class="preset-group" style="margin-bottom:14px;">
+            <button class="chip-btn" data-dry-preset="grape" data-i18n="dryGrape">Жүзім → Мейіз</button>
+            <button class="chip-btn" data-dry-preset="apple" data-i18n="dryApple">Алма → Қақ</button>
+            <button class="chip-btn" data-dry-preset="apricot" data-i18n="dryApricot">Өрік → Кепкен өрік</button>
+          </div>
+          <div class="control-group"><div class="control-label"><label for="dryM1" data-i18n="dryFreshMass">Жаңа жеміс m₁</label><span class="mono-val" id="dryM1Val">45</span></div><input type="range" id="dryM1" min="5" max="200" step="5" value="45" /></div>
+          <div class="control-group"><div class="control-label"><label for="dryW1" data-i18n="dryFreshWater">Бастапқы ылғал w₁ (%)</label><span class="mono-val text-cyan" id="dryW1Val">80%</span></div><input type="range" id="dryW1" min="40" max="95" step="1" value="80" /></div>
+          <div class="control-group"><div class="control-label"><label for="dryW2" data-i18n="dryFinalWater">Кепкен ылғал w₂ (%)</label><span class="mono-val text-amber" id="dryW2Val">10%</span></div><input type="range" id="dryW2" min="2" max="50" step="1" value="10" /></div>
+          <div class="playback-bar">
+            <button class="btn btn-primary" id="dryPlayBtn" data-i18n="btnDryAnim">Кептіру анимациясы</button>
+            <button class="btn btn-secondary" id="dryResetBtn">↺</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label" data-i18n="dryMatter">Құрғақ зат (const)</span><strong class="kpi-value text-amber" id="dryKpiSolid">9</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="dryResultMass">Кепкен масса m₂</span><strong class="kpi-value text-emerald" id="dryKpiResult">10</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="dryEvapWater">Ұшқан су</span><strong class="kpi-value text-cyan" id="dryKpiLost">35</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="dryShrink">Азаюы</span><strong class="kpi-value text-purple" id="dryKpiRatio">4.5×</strong></div>
+          </div>
+        </aside>
+        <div class="visual-column">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="dryVisualTitle">Ылғал мен құрғақ зат балансы</h2>
+              <button class="png-btn" data-export-png="dryingCanvas">PNG ↓</button>
+            </div>
+            <div class="canvas-wrap lab-wrap"><canvas id="dryingCanvas"></canvas></div>
+            <div class="alert-banner hidden" id="dryAlert"></div>
+          </div>
+          <div class="card math-card">
+            <div class="card-head"><h2 data-i18n="dryMathTitle">Құрғақ зат инварианты</h2></div>
+            <div class="math-steps" id="dryMathBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PIPES & WORK ==================== -->
+    <section id="tab-pipes" class="tab-panel no-print">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-purple" data-i18n="mod3Badge">Модуль 03 • Бірлескен өнімділік</span>
+          <h1 data-i18n="mod3Title">Құбырлар мен жұмыс симуляторы</h1>
+          <p data-i18n="mod3Desc">Толтыру және ағызу құбырларының сағаттық өнімділігін (1/T) және хауыздың толу процесін зерттеңіз.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card controls-card">
+          <div class="card-head"><h2 data-i18n="pipeParams">Құбыр параметрлері</h2><span class="pill pill-purple" id="pipeStatusPill">...</span></div>
+          <div class="control-group"><div class="control-label"><label for="pipeT1" data-i18n="pipe1Lbl">1-құбыр T₁ (+)</label><span class="mono-val text-cyan" id="pipeT1Val">6</span></div><input type="range" id="pipeT1" min="1" max="24" step="1" value="6" /></div>
+          <div class="control-group"><div class="control-label"><label for="pipeT2" data-i18n="pipe2Lbl">2-құбыр T₂ (+)</label><span class="mono-val text-emerald" id="pipeT2Val">3</span></div><input type="range" id="pipeT2" min="1" max="24" step="1" value="3" /></div>
+          <div class="toggle-row">
+            <div><strong data-i18n="drainPipe">3-құбыр (Ағызу)</strong><p class="small-muted" data-i18n="drainHint">Суды қатар босату</p></div>
+            <label class="switch"><input type="checkbox" id="pipeDrainToggle" /><span class="slider"></span></label>
+          </div>
+          <div class="control-group hidden" id="pipeT3Wrap"><div class="control-label"><label for="pipeT3" data-i18n="pipe3Lbl">3-құбыр T₃ (−)</label><span class="mono-val text-rose" id="pipeT3Val">12</span></div><input type="range" id="pipeT3" min="1" max="24" step="1" value="12" /></div>
+          <div class="playback-bar">
+            <button class="btn btn-primary" id="pipePlayBtn" data-i18n="btnFillStart">Толтыруды бастау</button>
+            <button class="btn btn-secondary" id="pipeResetBtn">↺</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label" data-i18n="fillTime">Толу уақыты</span><strong class="kpi-value text-emerald" id="pipeKpiTime">2</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="netRate">Өнімділік P</span><strong class="kpi-value text-cyan" id="pipeKpiRate">1/2</strong></div>
+          </div>
+          <div class="rate-bars" id="pipeRateBars"></div>
+        </aside>
+        <div class="visual-column">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="tankModel">Су хауызының моделі</h2>
+              <div class="head-right-group">
+                <span class="mono-val text-cyan" id="pipeFillReadout">0%</span>
+                <button class="png-btn" data-export-png="pipeCanvas">PNG ↓</button>
+              </div>
+            </div>
+            <div class="canvas-wrap lab-wrap"><canvas id="pipeCanvas"></canvas></div>
+            <div class="alert-banner hidden" id="pipeAlert"></div>
+          </div>
+          <div class="card math-card">
+            <div class="card-head"><h2 data-i18n="rateEqTitle">Өнімділік теңдеуі</h2></div>
+            <div class="math-steps" id="pipeMathBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FINANCIAL MATH (PISA) ==================== -->
+    <section id="tab-finance" class="tab-panel no-print">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-amber" data-i18n="mod4Badge">Модуль 04 • Функционалдық сауаттылық (PISA)</span>
+          <h1 data-i18n="mod4Title">Қаржылық математика: Жай және күрделі пайыз</h1>
+          <p data-i18n="mod4Desc">Сызықтық (жай) және экспоненциалды (күрделі) өсудің айырмашылығын графикте салыстырыңыз.</p>
+        </div>
+        <div class="preset-group">
+          <button class="chip-btn" data-fin-preset="deposit" data-i18n="finPr1">Депозит 14%</button>
+          <button class="chip-btn" data-fin-preset="edu" data-i18n="finPr2">Оқу жинағы</button>
+          <button class="chip-btn" data-fin-preset="longterm" data-i18n="finPr3">15 жыл</button>
+          <button class="chip-btn" data-fin-preset="monthly" data-i18n="finPr4">+50k/ай</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card controls-card">
+          <div class="card-head"><h2 data-i18n="finParams">Қаржы параметрлері</h2><span class="pill pill-amber">PISA</span></div>
+          <div class="control-group"><div class="control-label"><label for="finPrincipal" data-i18n="finLblP">Бастапқы сома P (₸)</label><span class="mono-val" id="finPrincipalVal">1 000 000 ₸</span></div><input type="range" id="finPrincipal" min="100000" max="10000000" step="100000" value="1000000" /></div>
+          <div class="control-group"><div class="control-label"><label for="finRate" data-i18n="finLblR">Мөлшерлеме r (%)</label><span class="mono-val text-cyan" id="finRateVal">14%</span></div><input type="range" id="finRate" min="1" max="30" step="0.5" value="14" /></div>
+          <div class="control-group"><div class="control-label"><label for="finYears" data-i18n="finLblN">Мерзімі n (жыл)</label><span class="mono-val text-purple" id="finYearsVal">10</span></div><input type="range" id="finYears" min="1" max="25" step="1" value="10" /></div>
+          <div class="control-group">
+            <div class="control-label"><label data-i18n="finLblK">Капитализация k</label><span class="mono-val" id="finFreqVal">12×</span></div>
+            <div class="speed-pills three-col" id="finFreqGroup">
+              <button class="speed-btn" data-freq="1">1×</button>
+              <button class="speed-btn" data-freq="4">4×</button>
+              <button class="speed-btn active" data-freq="12">12×</button>
+            </div>
+          </div>
+          <div class="control-group"><div class="control-label"><label for="finMonthly" data-i18n="finLblM">Ай сайынғы толықтыру (₸)</label><span class="mono-val text-emerald" id="finMonthlyVal">0 ₸</span></div><input type="range" id="finMonthly" min="0" max="200000" step="10000" value="0" /></div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label" data-i18n="simpleInt">Жай пайыз</span><strong class="kpi-value text-cyan" id="finKpiSimple">0 ₸</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="compoundInt">Күрделі пайыз</span><strong class="kpi-value text-emerald" id="finKpiCompound">0 ₸</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="finGainDelta">Капитализация Δ</span><strong class="kpi-value text-amber" id="finKpiAdvantage">0 ₸</strong></div>
+            <div class="kpi"><span class="kpi-label" data-i18n="netGrowth">Өсім %</span><strong class="kpi-value text-purple" id="finKpiProfit">0%</strong></div>
+          </div>
+        </aside>
+        <div class="visual-column">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="finChartTitle">Өсу динамикасы: Сызықтық vs Экспоненциалды</h2>
+              <button class="png-btn" data-export-png="financeChartCanvas">PNG ↓</button>
+            </div>
+            <div class="canvas-wrap lab-wrap"><canvas id="financeChartCanvas"></canvas></div>
+          </div>
+          <div class="split-bottom">
+            <div class="card math-card"><div class="card-head"><h2 data-i18n="finFormulas">Қаржылық формулалар</h2></div><div class="math-steps" id="financeMathBox"></div></div>
+            <div class="card table-card">
+              <div class="card-head"><h2 data-i18n="finTable">Жылдық кесте</h2></div>
+              <div class="mini-table-wrap">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thYear">Жыл</th>
+                      <th data-i18n="simpleInt">Жай</th>
+                      <th data-i18n="compoundInt">Күрделі</th>
+                      <th>Δ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="financeTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TRAINER & DRAG-AND-DROP BUILDER ==================== -->
+    <section id="tab-trainer" class="tab-panel no-print">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-cyan" data-i18n="mod5Badge">Модуль 05 • Адаптивті тренажер</span>
+          <h1 data-i18n="mod5Title">ҰБТ Интерактивті тренажері және Теңдеу конструкторы</h1>
+          <p data-i18n="mod5Desc">Есеп шығару, блоктардан Drag &amp; Drop арқылы теңдеу құру, қатемен жұмыс және диагностика.</p>
+        </div>
+        <div class="stats-ribbon">
+          <div class="stat-pill"><span data-i18n="stTotal">Шығарылды:</span> <strong id="trTotal">0</strong></div>
+          <div class="stat-pill"><span data-i18n="stCorrect">Дұрыс:</span> <strong class="text-emerald" id="trCorrect">0</strong></div>
+          <div class="stat-pill"><span data-i18n="stAcc">Дәлдік:</span> <strong class="text-cyan" id="trAccuracy">0%</strong></div>
+          <div class="stat-pill"><span data-i18n="stStreak">Серия:</span> <strong class="text-amber" id="trStreak">0 🔥</strong></div>
+        </div>
+      </div>
+
+      <div class="mode-switcher" id="trSubTabs">
+        <button class="mode-btn active" data-trview="practice" data-i18n="trPracticeTab">Есеп шығару</button>
+        <button class="mode-btn" data-trview="builder" data-i18n="trBuilderTab">Теңдеу құру (Drag &amp; Drop)</button>
+        <button class="mode-btn" data-trview="mistakes"><span data-i18n="trMistakesTab">Қатемен жұмыс</span> <span class="count-badge" id="trMistakeCount">0</span></button>
+        <button class="mode-btn" data-trview="diag" data-i18n="trDiagTab">Диагностика</button>
+      </div>
+
+      <!-- Practice -->
+      <div id="trPracticeView" class="trainer-layout">
+        <div class="card trainer-card">
+          <div class="trainer-top">
+            <div class="filter-pills" id="trCategoryGroup">
+              <button class="chip-btn active" data-cat="all" data-i18n="catAll">Барлығы</button>
+              <button class="chip-btn" data-cat="motion" data-i18n="catMotion">Қозғалыс &amp; Орташа v</button>
+              <button class="chip-btn" data-cat="mixtures" data-i18n="catMix">Қоспа &amp; Кептіру</button>
+              <button class="chip-btn" data-cat="pipes" data-i18n="catPipes">Құбырлар</button>
+              <button class="chip-btn" data-cat="finance" data-i18n="catFin">Қаржы</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="trNewBtn" data-i18n="btnNewProb">Жаңа есеп ↻</button>
+          </div>
+          <div class="problem-badge-row">
+            <span class="pill" id="trTypeBadge">...</span>
+            <span class="hint-tag" id="trDiffBadge">...</span>
+          </div>
+          <div class="problem-text" id="trQuestion">...</div>
+          <div class="answer-row">
+            <div class="input-unit-wrap">
+              <input type="text" id="trAnswerInput" autocomplete="off" />
+              <span class="unit-badge" id="trUnit">...</span>
+            </div>
+            <button class="btn btn-primary" id="trCheckBtn" data-i18n="btnCheck">Тексеру</button>
+          </div>
+          <div class="trainer-actions">
+            <button class="btn btn-ghost" id="trHintBtn" data-i18n="btnFormula">Формула</button>
+            <button class="btn btn-ghost" id="trSolutionBtn" data-i18n="btnSolution">Шешуі</button>
+            <button class="btn btn-ghost" id="trOpenFormulasBtn" data-i18n="btnHandbook">Анықтамалық</button>
+            <button class="btn btn-accent" id="trVisualizeBtn" data-i18n="btnToSim">Симуляторда көру</button>
+          </div>
+          <div class="feedback-box hidden" id="trFeedback"></div>
+          <div class="hint-box hidden" id="trHintBox"></div>
+          <div class="solution-box hidden" id="trSolutionBox"></div>
+        </div>
+      </div>
+
+      <!-- Drag & Drop Builder -->
+      <div id="trBuilderView" class="trainer-layout hidden">
+        <div class="card trainer-card">
+          <div class="trainer-top">
+            <div>
+              <span class="pill pill-purple" id="ddBadge">...</span>
+              <span class="hint-tag" style="margin-left:8px;" data-i18n="ddHint">Блоктарды сүйреп немесе басып теңдеу құрастырыңыз</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="ddNewBtn" data-i18n="btnNewProb">Жаңа есеп ↻</button>
+          </div>
+          <div class="problem-text" id="ddQuestion">...</div>
+          <div class="dd-zone-label" data-i18n="ddDropLabel">Математикалық модель (теңдеу аймағы):</div>
+          <div class="dd-dropzone" id="ddDropzone"></div>
+          <div class="dd-zone-label" data-i18n="ddBankLabel">Қолжетімді блоктар:</div>
+          <div class="dd-bank" id="ddBank"></div>
+          <div class="trainer-actions" style="margin-top:16px;">
+            <button class="btn btn-primary" id="ddCheckBtn" data-i18n="ddCheck">Теңдеуді тексеру</button>
+            <button class="btn btn-secondary" id="ddClearBtn" data-i18n="ddClear">Тазалау</button>
+            <button class="btn btn-ghost" id="ddShowAnswerBtn" data-i18n="ddShowAns">Дұрыс теңдеу</button>
+            <button class="btn btn-accent" id="ddSimBtn" data-i18n="btnToSim">Симуляторда көру</button>
+          </div>
+          <div class="feedback-box hidden" id="ddFeedback"></div>
+        </div>
+      </div>
+
+      <!-- Mistakes -->
+      <div id="trMistakesView" class="trainer-layout hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="mistakesTitle">Қате жіберілген есептер</h2>
+            <button class="btn btn-ghost btn-sm" id="clearMistakesBtn" data-i18n="btnClearList">Тазалау</button>
+          </div>
+          <div id="mistakesList" class="mistakes-list"></div>
+        </div>
+      </div>
+
+      <!-- Diagnostics -->
+      <div id="trDiagView" class="trainer-layout hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="diagTitle">Білім диагностикасы</h2>
+            <button class="btn btn-ghost btn-sm" id="resetStatsBtn" data-i18n="btnResetStats">Нөлдеу</button>
+          </div>
+          <div id="diagBarsContainer" class="diag-bars"></div>
+          <div id="diagAdviceBox" class="advice-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXAM GENERATOR (PDF) ==================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="section-header no-print">
+        <div>
+          <span class="badge badge-emerald" data-i18n="mod6Badge">Модуль 06 • Мұғалім құралы</span>
+          <h1 data-i18n="mod6Title">Бақылау жұмысының генераторы (PDF / Баспа)</h1>
+          <p data-i18n="mod6Desc">30 нұсқаға дейін бірегей тапсырма карточкалары және соңғы бетте мұғалімге арналған жауап кілті.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid exam-grid">
+        <aside class="card controls-card no-print">
+          <div class="card-head"><h2 data-i18n="examSettings">Баптаулар</h2><span class="pill pill-emerald">PDF</span></div>
+          <div class="control-group"><label class="control-label" for="exSchool" data-i18n="exLblSchool">Оқу орны</label><input type="text" class="text-input" id="exSchool" /></div>
+          <div class="control-group"><label class="control-label" for="exTitle" data-i18n="exLblTitle">Жұмыс атауы</label><input type="text" class="text-input" id="exTitle" /></div>
+          <div class="control-group"><label class="control-label" for="exClass" data-i18n="exLblClass">Сынып / Топ</label><input type="text" class="text-input" id="exClass" /></div>
+          <div class="control-group">
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" id="exTopicMotion" checked /> <span data-i18n="exT1">Қозғалыс / Орташа v</span></label>
+              <label class="check-item"><input type="checkbox" id="exTopicTrain" checked /> <span data-i18n="exT2">Пойыз және көпір</span></label>
+              <label class="check-item"><input type="checkbox" id="exTopicMix" checked /> <span data-i18n="exT3">Қоспалар / Жеміс кептіру</span></label>
+              <label class="check-item"><input type="checkbox" id="exTopicPipes" checked /> <span data-i18n="exT4">Құбырлар / Жұмыс</span></label>
+              <label class="check-item"><input type="checkbox" id="exTopicFinance" checked /> <span data-i18n="exT5">Қаржы (PISA)</span></label>
+            </div>
+          </div>
+          <div class="control-group"><div class="control-label"><label for="exVariants" data-i18n="varCount">Нұсқалар</label><span class="mono-val text-cyan" id="exVariantsVal">6</span></div><input type="range" id="exVariants" min="1" max="30" step="1" value="6" /></div>
+          <div class="control-group"><div class="control-label"><label for="exPerVariant" data-i18n="probCount">Есеп саны</label><span class="mono-val text-purple" id="exPerVariantVal">4</span></div><input type="range" id="exPerVariant" min="2" max="6" step="1" value="4" /></div>
+          <div class="toggle-row">
+            <div><strong data-i18n="keySep">Кілт бөлек бетте</strong></div>
+            <label class="switch"><input type="checkbox" id="exSeparateKeys" checked /><span class="slider"></span></label>
+          </div>
+          <div class="playback-bar" style="flex-direction:column;">
+            <button class="btn btn-primary" id="exGenerateBtn" data-i18n="btnGenVars">Нұсқаларды құру</button>
+            <div style="display:flex;gap:10px;width:100%;">
+              <button class="btn btn-accent" style="flex:1;" id="exPrintBtn" data-i18n="btnPrint">Басып шығару / PDF</button>
+              <button class="btn btn-secondary" id="exCopyBtn" title="Copy">📋</button>
+            </div>
+          </div>
+        </aside>
+        <div class="visual-column">
+          <div class="card print-preview-card">
+            <div class="card-head no-print"><h2 data-i18n="previewSheet">Алдын ала қарау</h2><span class="hint-tag" id="examSummaryTag">24</span></div>
+            <div id="examPreviewSheet" class="exam-sheet"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ABOUT PROJECT ==================== -->
+    <section id="tab-about" class="tab-panel no-print">
+      <div class="about-hero card">
+        <div class="about-badge-row">
+          <span class="badge badge-cyan">MathModel KZ • v4.4</span>
+          <span class="badge badge-purple" data-i18n="aboutYearBadge">Ғылыми жоба • 2026</span>
+          <span class="badge badge-emerald">PWA Offline Ready</span>
+        </div>
+        <h1 data-i18n="aboutTitle">Қозғалыс пен қоспаларға берілген мәтіндік есептерді интерактивті модельдеу жүйесі</h1>
+        <p class="lead-text" data-i18n="aboutLead">...</p>
+
+        <div class="author-card">
+          <div class="author-avatar" id="authorInitials" aria-hidden="true">ӘЕ</div>
+          <div class="author-meta">
+            <h3 data-i18n="authorName">Әлайдар Ердәулет</h3>
+            <p data-i18n="authorUni">Ш. Уәлиханов атындағы Көкшетау университеті • Математика факультеті</p>
+            <div class="author-tags">
+              <span class="pill" data-i18n="authorGroup">МК-231 тобы</span>
+              <span class="pill pill-purple" data-i18n="authorYear">4-курс студенті</span>
+              <span class="pill pill-emerald" data-i18n="authorMajor">Математика пәнінің мұғалімі</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <article class="card info-card"><div class="info-icon cyan">01</div><h3 data-i18n="abCard1T">...</h3><p data-i18n="abCard1P">...</p></article>
+        <article class="card info-card"><div class="info-icon emerald">02</div><h3 data-i18n="abCard2T">...</h3><p data-i18n="abCard2P">...</p></article>
+        <article class="card info-card"><div class="info-icon purple">03</div><h3 data-i18n="abCard3T">...</h3><p data-i18n="abCard3P">...</p></article>
+        <article class="card info-card"><div class="info-icon amber">04</div><h3 data-i18n="abCard4T">...</h3><p data-i18n="abCard4P">...</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span><strong>MathModel KZ v4.4</strong> — <span data-i18n="footerLeft">Мәтіндік есептерді интерактивті модельдеу жүйесі</span></span>
+      <span data-i18n="footerRight">Әзірлеген: Әлайдар Ердәулет • МК-231 • Ш. Уәлиханов атындағы КУ</span>
+    </div>
+  </footer>
+
+  <!-- MARKER OVERLAY -->
+  <div id="markerOverlay" class="marker-overlay hidden no-print">
+    <canvas id="markerCanvas"></canvas>
+    <div class="marker-toolbar">
+      <span class="marker-label" data-i18n="markerLbl">Маркер</span>
+      <div class="marker-colors">
+        <button class="m-color active" data-color="#f43f5e" style="background:#f43f5e"></button>
+        <button class="m-color" data-color="#38bdf8" style="background:#38bdf8"></button>
+        <button class="m-color" data-color="#f59e0b" style="background:#f59e0b"></button>
+        <button class="m-color" data-color="#10b981" style="background:#10b981"></button>
+        <button class="m-color" data-color="#ffffff" style="background:#ffffff"></button>
+      </div>
+      <div class="marker-sizes">
+        <button class="m-size" data-size="2.5">S</button>
+        <button class="m-size active" data-size="4.5">M</button>
+        <button class="m-size" data-size="9">L</button>
+      </div>
+      <button class="m-tool-btn" id="markerUndoBtn">↩</button>
+      <button class="m-tool-btn" id="markerClearBtn">🗑</button>
+      <button class="m-tool-btn close" id="markerExitBtn">Esc</button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: SMART PARSER + VOICE -->
+  <div id="parserModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-cyan">Smart Parser + Voice (Web Speech API)</span>
+          <h2 data-i18n="parserTitle">Мәтіндік есепті автоматты тану</h2>
+        </div>
+        <button class="modal-close" data-close-modal="parserModal">✕</button>
+      </div>
+      <p class="modal-desc" data-i18n="parserDesc">...</p>
+
+      <div class="sample-chips">
+        <button class="chip-btn" data-parse-sample="0" data-i18n="prClassic">Қарама-қарсы</button>
+        <button class="chip-btn" data-parse-sample="1" data-i18n="prTrain">Пойыз &amp; көпір</button>
+        <button class="chip-btn" data-parse-sample="2" data-i18n="prAverage">Орташа v</button>
+        <button class="chip-btn" data-parse-sample="3" data-i18n="mixDrying">Жеміс кептіру</button>
+        <button class="chip-btn" data-parse-sample="4" data-i18n="mixBlend">Ерітінді</button>
+        <button class="chip-btn" data-parse-sample="5" data-i18n="navPipes">Құбырлар</button>
+        <button class="chip-btn" data-parse-sample="6" data-i18n="navFinance">Депозит</button>
+      </div>
+
+      <textarea id="parserInput" rows="4" class="parser-textarea"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn btn-voice" id="voiceInputBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          <span id="voiceBtnText" data-i18n="btnVoice">Дауыспен оқу</span>
+        </button>
+        <button class="btn btn-primary" id="parserAnalyzeBtn" data-i18n="btnAnalyze">Талдау</button>
+        <button class="btn btn-accent hidden" id="parserLaunchBtn" data-i18n="btnLaunchSim">Симуляторда ашу</button>
+      </div>
+      <div id="parserResultBox" class="parser-result hidden"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FORMULAS HANDBOOK -->
+  <div id="formulasModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div><span class="badge badge-purple">MathModel KZ v4.4</span><h2 data-i18n="formulasTitle">Негізгі формулалар анықтамалығы</h2></div>
+        <button class="modal-close" data-close-modal="formulasModal">✕</button>
+      </div>
+      <div class="formula-grid" id="formulasGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: QR SHARE -->
+  <div id="shareModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <div><span class="badge badge-emerald">QR &amp; Link</span><h2 data-i18n="shareTitle">Есеппен бөлісу</h2></div>
+        <button class="modal-close" data-close-modal="shareModal">✕</button>
+      </div>
+      <p class="modal-desc" id="shareSummary"></p>
+      <div class="qr-box"><canvas id="qrCanvas" width="220" height="220"></canvas></div>
+      <div class="share-url-row">
+        <input type="text" id="shareUrlInput" readonly />
+        <button class="btn btn-primary btn-sm" id="copyUrlBtn" data-i18n="btnCopy">Көшіру</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
